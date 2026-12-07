@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+.env.*
+
+# Local SQLite Runtime Database (auto-created on backend startup)
+backend/events.db
+*.sqlite
+*.sqlite3
+
+# Scratch reference media
+scratch/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
