@@ -1,9 +1,11 @@
-name: EventScout 30-minute collector
+name: HackyFi 30-minute Opportunity Collector
 
 on:
   schedule:
     - cron: '*/30 * * * *'
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
   collect:
@@ -13,5 +15,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r backend/requirements.txt
-      - run: echo "Connect collector here in Phase 2"
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run opportunity scrapers & verify database
+        run: python backend/test_live.py
